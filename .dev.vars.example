@@ -1,0 +1,14 @@
+# Local variables for `wrangler dev` / `opennextjs-cloudflare preview`
+JWT_SECRET=replace_with_long_secure_secret_32_plus_chars
+
+# Optional local MySQL fallback (not used on Workers when D1 is bound)
+DB_HOST=127.0.0.1
+DB_USER=news_app
+DB_PASSWORD=NewsApp@123
+DB_NAME=news_portal
+
+# Upload settings
+USE_R2_UPLOADS=true
+USE_CLOUDINARY=false
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_UPLOAD_PRESET=

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Google Grow Animation - Synced Text</title>
+
+<style>
+  :root {
+    --yellow: #FBBC05;
+    --blue: #4285F4;
+    --green: #34A853;
+    --black: #202124;
+    --gray: #F8F9FA;
+    --bg: #ffffff;
+
+    /* Desktop origin */
+    --origin-x: 15vw;
+    --origin-y: 45vh;
+
+    --zoom-time: 2200ms;
+    --ease: cubic-bezier(0.4, 0.0, 0.2, 1); 
+    --cycles: 2;
+  }
+
+  body { margin: 0; background: var(--bg); overflow-x: hidden; font-family: system-ui, -apple-system, sans-serif; }
+
+  .gwg-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 9999;
+    pointer-events: none;
+  }
+
+  .origin {
+    position: absolute;
+    left: var(--origin-x);
+    top: var(--origin-y);
+  }
+
+  /* Center the origin on mobile devices */
+  @media (max-width: 768px) {
+    :root {
+      --origin-x: 50vw;
+      --origin-y: 50vh;
+    }
+  }
+
+  .dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: var(--black);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+  }
+
+  .rings-container {
+    position: absolute;
+    transform: translate(-50%, -50%);
+  }
+
+  .rings {
+    width: 1000px;
+    height: 1000px;
+    fill: none;
+    stroke-width: 4; 
+    will-change: transform, opacity;
+  }
+
+  .run {
+    animation: googleGrow var(--zoom-time) var(--ease) infinite;
+  }
+
+  @keyframes googleGrow {
+    0% {
+      transform: scale(0.1);
+      opacity: 0;
+      stroke-width: 4;
+    }
+    10% { opacity: 1; }
+    75% { opacity: 1; }
+    100% {
+      transform: scale(9);
+      opacity: 0;
+      stroke-width: 0.5;
+    }
+  }
+
+  .r-y { stroke: var(--yellow); }
+  .r-b { stroke: var(--blue); }
+  .r-g { stroke: var(--green); }
+  .r-k { stroke: var(--black); }
+  .r-gray { stroke: var(--gray); stroke-width: 2; }
+
+  .fade-out {
+    transition: opacity 0.6s ease;
+    opacity: 0;
+  }
+
+  /* --- NEW: Text Reveal Animation --- */
+  .synced-text {
+    opacity: 0;
+    transform: translateY(20px);
+    /* The delay is perfectly matched to wait exactly 1 loop */
+    animation: textFadeIn 0.8s ease-out var(--zoom-time) forwards;
+  }
+
+  @keyframes textFadeIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="gwg-overlay" id="gwgOverlay">
+  <div class="origin">
+    <div class="dot"></div>
+    <div class="rings-container">
+      <svg class="rings run" viewBox="0 0 1000 1000">
+        <circle class="r-k" cx="500" cy="500" r="80" />
+        <circle class="r-y" cx="500" cy="500" r="160" />
+        <circle class="r-b" cx="500" cy="500" r="280" />
+        <circle class="r-gray" cx="500" cy="500" r="380" />
+        <circle class="r-g" cx="500" cy="500" r="500" />
+        <circle class="r-k" cx="500" cy="500" r="620" />
+      </svg>
+    </div>
+  </div>
+</div>
+
+<main style="padding: 100px 5vw;">
+  <div class="synced-text">
+    <h1>Smooth Animation Live</h1>
+    <p>The easing curve now uses Material Design standards for a medium start.</p>
+  </div>
+</main>
+
+<script>
+  const overlay = document.getElementById('gwgOverlay');
+  
+  // Read CSS variables directly to ensure JS and CSS stay perfectly synced
+  const rootStyles = getComputedStyle(document.documentElement);
+  const duration = parseInt(rootStyles.getPropertyValue('--zoom-time')); 
+  const cycles = parseInt(rootStyles.getPropertyValue('--cycles'));      
+
+  setTimeout(() => {
+    overlay.classList.add('fade-out');
+    setTimeout(() => overlay.remove(), 600);
+  }, (duration * cycles) - 300); 
+</script>
+
+</body>
+</html>

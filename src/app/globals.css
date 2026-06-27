@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+:root {
+  --brand-red: #d71920;
+  --ink: #111827;
+  --paper: #f8fafc;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Noto Sans Devanagari", "Mangal", "Kohinoor Devanagari", "Nirmala UI", "Segoe UI", sans-serif;
+}
+
+.prose-content p {
+  margin-bottom: 1rem;
+  line-height: 1.8;
+}
+
+.prose-content img {
+  max-width: 100%;
+  border-radius: 0.5rem;
+  margin: 1rem 0;
+}
